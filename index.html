@@ -1283,7 +1283,8 @@ window.explore = function(){
         banner(DATES[i].replaceAll('-','.'), evs.map(f => esc(f.properties.Target_Name.split(' (')[0])).join('、'), 0);
         if (!REDUCED) evs.forEach(f => { const [lo,la] = f.geometry.coordinates; blast([la,lo]); }); }
       await sleep(1100); }
-    tlPlaying = false; btn.textContent = '▶'; document.getElementById('banner').style.display = 'none'; };
+    tlPlaying = false; btn.textContent = '▶'; document.getElementById('banner').style.display = 'none';
+    tlIdx = DATES.length; tl.value = tlIdx; renderEv(); };
 };
 window.analysis = function(){
   enterExplore(); setTab('analysis'); setExLayers(true);
